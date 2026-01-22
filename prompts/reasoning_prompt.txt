@@ -1,0 +1,22 @@
+Analyze the following system incident:
+
+Source: {source}
+URL: {source_url}
+Error: {error_message}
+HTTP Status: {response_code}
+Response Time: {response_time_ms}ms
+Severity: {severity}
+Context: {context_data}
+
+Provide a JSON response with the following structure:
+{{
+    "root_cause": "Brief explanation of what likely caused the issue (1-2 sentences)",
+    "explanation": "Detailed analysis of what changed and why it failed (2-4 sentences)",
+    "confidence_score": 0.85
+}}
+
+The confidence_score should be a number between 0.0 and 1.0 indicating your confidence in the analysis.
+Higher scores indicate more certainty about the root cause.
+
+JSON Response:
+

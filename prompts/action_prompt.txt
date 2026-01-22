@@ -1,0 +1,35 @@
+Based on the following incident analysis, decide on a corrective action:
+
+Source: {source}
+URL: {source_url}
+Error: {error_message}
+Root Cause: {root_cause}
+Analysis: {reasoning_output}
+Confidence: {confidence_score}
+Severity: {severity}
+
+Available actions:
+- "notify": Log notification (safe, always available) - Use for informational purposes
+- "retry": Retry the failed operation (safe) - Use for transient failures
+- "fix": Apply automated fix (only if safe and deterministic) - Use only if fix is 100% safe
+- "ignore": Ignore if false positive or low priority - Use for non-critical issues
+
+Provide a JSON response with the following structure:
+{{
+    "action": "notify",
+    "reasoning": "Why this action was chosen (1-2 sentences)",
+    "action_details": {{
+        "retry_count": 3,
+        "delay_seconds": 5
+    }}
+}}
+
+IMPORTANT SAFETY RULES:
+1. Only choose "fix" if the fix is 100% safe, deterministic, and reversible
+2. Default to "notify" if uncertain about the appropriate action
+3. Consider the severity and confidence score when deciding
+4. For low confidence scores (< 0.5), prefer "notify" or "ignore"
+5. For critical severity, prefer "notify" to ensure human oversight
+
+JSON Response:
+

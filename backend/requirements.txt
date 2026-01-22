@@ -1,0 +1,20 @@
+# Core Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.10.0  # 2.10+ has Python 3.13 pre-built wheels
+pydantic-settings>=2.6.0
+
+# Database
+sqlalchemy>=2.0.30  # 2.0.46+ recommended for Python 3.13 compatibility
+
+# HTTP Client
+httpx>=0.25.0
+requests>=2.31.0
+
+# Scheduling
+apscheduler>=3.10.0
+
+# Optional: AI Frameworks (light usage)
+# crewai==0.1.0  # Uncomment if using CrewAI
+# langgraph==0.0.20  # Uncomment if using LangGraph
+
